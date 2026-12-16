@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: center-attendance
+    runtime: python
+    region: singapore
+    plan: 0.5c-512mb
+    autoDeployTrigger: 'off'
+    buildCommand: python -m pip install -r requirements.txt
+    startCommand: python center_render.py
+    healthCheckPath: /healthz
+    disk:
+      name: center-attendance-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: CENTER_DB
+        value: /var/data/center_attendance.sqlite3
+      - key: CENTER_ADMIN_PASSWORD
+        sync: false
